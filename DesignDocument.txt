@@ -1,0 +1,169 @@
+DeepDream Stream
+
+Task:
+Write a Python program that implements a stateful DeepDream engine with GUI, OSC control, and NDI input/output. The program should be modular, GPU-accelerated, and designed for real-time interactive visualization.
+
+Requirements
+1. Core DeepDream Engine
+
+Maintain a stateful evolution (previous frame + new input).
+
+Accept a base image (from GUI upload or NDI input).
+
+Apply gradient ascent on selected layers of a pre-trained CNN (TensorFlow or PyTorch).
+
+Parameters adjustable in real-time:
+
+Octaves
+
+Step size
+
+Iterations per octave
+
+Layers to maximize
+
+Intensity / dream strength
+
+Optional snapshot of current frame.
+
+2. NDI Input
+
+Subscribe to a user-configurable NDI source.
+
+Sample images at a configurable rate (e.g., every 5–10 seconds).
+
+Convert frames to numpy arrays for DeepDream processing.
+
+Blend new frames with previous output using configurable blend_factor.
+
+3. NDI Output
+
+Stream evolving frames in real-time.
+
+Configurable stream name.
+
+Low-latency GPU → GPU delivery.
+
+Compatible with TouchDesigner, Unity, Resolume.
+
+4. GUI
+
+Use PyQt6 or PySide6.
+
+Upload images for base input.
+
+Configure DeepDream parameters (octaves, step size, iterations, layers, intensity).
+
+Adjust blend factor.
+
+Display current evolving frame preview.
+
+Snapshot/export button.
+
+Configure NDI input/output names and sampling rate.
+
+All GUI parameters should have OSC hooks.
+
+5. OSC Control
+
+Listen on a user-configurable port.
+
+Control parameters externally:
+
+/dream/reset
+/dream/intensity f
+/dream/octaves i
+/dream/step_size f
+/dream/layers string[]
+/dream/snapshot
+/dream/ndi_input string
+/dream/ndi_sampling_rate f
+
+
+GUI changes send OSC updates; OSC messages update GUI and engine in real-time.
+
+6. Scheduler / Loop
+
+Separate threads or async tasks for:
+
+GUI event loop
+
+NDI input sampling
+
+Evolution loop
+
+NDI output streaming
+
+OSC server
+
+Core engine evolves continuously, blending in new images when available.
+
+7. Configuration
+
+JSON file for storing:
+
+NDI input/output names
+
+Sampling rate
+
+Evolution parameters
+
+OSC port
+
+Blend factor
+
+GUI loads/saves JSON automatically.
+
+Libraries / Tools
+
+GUI: PyQt6 / PySide6
+
+DeepDream: TensorFlow 2.x or PyTorch
+
+NDI: pylibndi / PyNDI
+
+OSC: python-osc
+
+Image Processing: OpenCV (cv2)
+
+Config / JSON: Python built-in json
+
+Implementation Notes
+
+Modular classes: GUI, DeepDreamEngine, NDIHandler, OSCHandler.
+
+GPU acceleration for performance.
+
+Stateful evolution: blending previous frame with new input.
+
+NDI input/output should be non-blocking, low-latency.
+
+GUI preview updates every frame.
+
+All parameters fully controllable via OSC.
+
+Deliverables
+
+deepdream_stream.py — standalone Python program
+
+GUI with image upload, parameter sliders, preview, snapshot/export
+
+OSC server/client for external control
+
+NDI input subscription (configurable)
+
+NDI output stream (configurable)
+
+JSON config loader/saver
+
+Additional Guidance for AI Agent:
+
+Start by implementing GUI + placeholder output frames.
+
+Then integrate NDI input/output.
+
+Implement stateful DeepDream engine next, keeping GPU acceleration in mind.
+
+Wire OSC control to GUI and engine parameters last.
+
+Ensure the system is real-time and non-blocking, with proper threading or async usage.
